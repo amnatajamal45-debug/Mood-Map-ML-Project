@@ -1,0 +1,35 @@
+DATASET INFORMATION
+===================
+Name:      Spotify Tracks Dataset
+Source:    Kaggle (author: maharshipandya)
+Link:      https://www.kaggle.com/datasets/maharshipandya/-spotify-tracks-dataset
+Used file: dataset.xlsx (the notebook reads an Excel file; the Kaggle download is a CSV,
+           so convert it to .xlsx or change the pd.read_excel line to pd.read_csv)
+
+Size
+----
+Raw:     114,000 rows x 21 columns, 114 genres
+Cleaned: 81,142 unique songs x 20 columns
+         (-58 missing names, -24,244 repeated track_id, -8,394 repeated song+artist,
+          -162 invalid audio values)
+
+Target variable
+---------------
+mood (Happy, Calm, Tense, Sad), derived from valence and energy:
+  Happy: valence >= 0.5 and energy >= 0.5     Calm: valence >= 0.5 and energy < 0.5
+  Tense: valence < 0.5  and energy >= 0.5     Sad:  valence < 0.5  and energy < 0.5
+Class counts: Happy 29,494 | Calm 6,444 | Tense 27,776 | Sad 17,428
+
+Input features (13 original)
+----------------------------
+popularity, duration_ms, explicit, danceability, key, loudness, mode, speechiness,
+acousticness, instrumentalness, liveness, tempo, time_signature
+Engineered: duration_min, is_instrumental
+Excluded to avoid target leakage: valence, energy
+Not used as inputs: track_id, artists, album_name, track_name, track_genre
+
+Previous use
+------------
+Widely used for popularity prediction and genre classification. This project instead builds
+a mood label, removes the label-defining columns, removes duplicate recordings and compares
+models with imbalance-aware metrics.
